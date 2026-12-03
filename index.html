@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b1220">
+  <title>Yefsa AI | YEFSATECH</title>
+  <meta name="description" content="Yefsa AI, your intelligent assistant by YEFSATECH.">
+  <link rel="stylesheet" href="style.css">
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="assets/yefsatech-icon-192.png">
+  <style>
+    .account-top{position:absolute;right:18px;top:18px;z-index:5}
+    .account-top button,.account-actions button{border:1px solid #334155;background:#17243a;color:#fff;border-radius:10px;padding:10px 14px;cursor:pointer}
+    .account-panel{position:fixed;inset:0;background:#020817d9;z-index:30;display:grid;place-items:center;padding:18px}
+    .account-card{width:min(100%,420px);background:#111f35;border:1px solid #30435f;border-radius:18px;padding:24px;color:#fff;box-shadow:0 20px 60px #0008}
+    .account-card h2{margin:0 0 8px}.account-card p{color:#b8c6d9;font-size:14px}
+    .account-card label{display:block;margin:12px 0 6px;font-size:13px;color:#dbeafe}
+    .account-card input{width:100%;box-sizing:border-box;padding:12px;border:1px solid #3a4c66;border-radius:9px;background:#0b1628;color:white}
+    .account-actions{display:flex;gap:9px;margin-top:16px;flex-wrap:wrap}.account-actions .primary{background:#2563eb;border-color:#2563eb}
+    .account-error{color:#fca5a5!important;min-height:18px}.account-switch{color:#67e8f9;text-decoration:underline;cursor:pointer;background:none;border:0;padding:8px 0}
+    .account-info{font-size:12px;color:#9fb0c7;margin-top:12px}.account-status{font-size:12px;color:#a5f3fc;margin-right:10px}
+    .history-item{display:block;width:100%;text-align:left;background:#142238;color:#e5edf8;border:1px solid #30435f;border-radius:9px;padding:11px;margin:7px 0;cursor:pointer}
+    .message{white-space:pre-wrap;overflow-wrap:anywhere}.message.user{margin-left:auto}.message.bot{margin-right:auto}
+    [hidden]{display:none!important}
+  </style>
+</head>
+<body>
+<main id="homeScreen">
+  <div class="account-top"><button id="homeAccountBtn" type="button">Sign in</button></div>
+  <div class="welcome-section"><h1 id="welcomeGreeting">Welcome</h1></div>
+  <section class="home-features">
+    <button id="openYefsaAiBtn" class="feature-card yefsa-card" type="button">
+      <div class="feature-icon">💬</div><strong>Yefsa AI</strong><span>Your personal AI assistant</span>
+    </button>
+  </section>
+  <footer class="home-footer">POWERED BY YEFSATECH</footer>
+</main>
+
+<main id="chatScreen" class="app-screen" hidden>
+  <header class="app-header">
+    <button id="backHomeFromChatBtn" class="back-btn" type="button">←</button>
+    <h1>Yefsa AI</h1>
+    <div class="menu-container">
+      <button id="menuBtn" class="menu-btn" type="button">☰</button>
+      <div id="dropdownMenu" class="dropdown-menu" hidden>
+        <button id="newChatBtn" type="button">➕ New Chat</button>
+        <button id="deleteChatBtn" type="button">🗑️ Delete Chat</button>
+        <button id="historyBtn" type="button">🕘 Chat History</button>
+        <button id="accountMenuBtn" type="button">👤 My Account</button>
+        <button id="memoriesBtn" type="button">🧠 Saved Memories</button>
+        <a href="https://wa.me/256746493603" target="_blank" rel="noopener noreferrer">🟢 Chat with Developer</a>
+      </div>
+    </div>
+  </header>
+  <div id="historyPanel" class="history-panel" hidden>
+    <div class="history-header"><h2>Chat History</h2><button id="closeHistoryBtn" type="button">✕</button></div>
+    <div id="historyList" class="history-list"></div>
+  </div>
+  <div class="chat-container">
+    <div class="chat-box" id="chatBox"><div class="message bot">Hello! I'm Yefsa AI. Sign in to keep your chats and memories synced across devices.</div></div>
+    <div class="input-area"><input type="text" id="userInput" placeholder="Message Yefsa AI..." autocomplete="off"><button id="sendBtn" type="button">Send</button></div>
+  </div>
+</main>
+
+<div id="accountPanel" class="account-panel" hidden>
+  <section class="account-card">
+    <h2 id="accountTitle">Your Yefsa AI account</h2>
+    <p id="accountDescription">Sign in to sync your conversations and saved memories across devices.</p>
+    <div id="accountSignedIn" hidden>
+      <p id="accountUserLabel"></p>
+      <div class="account-actions"><button id="signOutBtn" type="button">Sign out</button><button id="closeAccountBtn" class="primary" type="button">Continue chatting</button></div>
+    </div>
+    <form id="accountForm">
+      <div id="nameField" hidden><label for="accountName">Full name</label><input id="accountName" type="text" maxlength="120" autocomplete="name"></div>
+      <label for="accountEmail">Email address</label><input id="accountEmail" type="email" required autocomplete="email">
+      <label for="accountPassword">Password</label><input id="accountPassword" type="password" minlength="8" required autocomplete="current-password">
+      <p id="accountError" class="account-error" role="alert"></p>
+      <div class="account-actions"><button id="accountSubmit" class="primary" type="submit">Sign in</button></div>
+      <button id="switchAccountMode" class="account-switch" type="button">Create a new account</button>
+    </form>
+    <p class="account-info">Your Yefsa AI account is separate from BMY. Use a separate password and keep it private.</p>
+  </section>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
