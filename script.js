@@ -38,7 +38,7 @@ function saveGuestChats() {
 function authHeaders(json = true) {
   const headers = {};
   if (json) headers["Content-Type"] = "application/json";
-  if (token && currentUser) headers.Authorization = `Bearer ${token}`;
+  if (token) headers.Authorization = `Bearer ${token}`;
   return headers;
 }
 async function api(path, options = {}) {
@@ -66,9 +66,15 @@ function setToken(value) {
   else localStorage.removeItem(TOKEN_KEY);
 }
 function showAccount() {
-  $("comingSoonPanel").hidden = false;
+  $("comingSoonPanel").hidden = true;
+  accountPanel.hidden = false;
+  accountError.textContent = "";
+  renderAccountPanel();
 }
-function hideAccount() { accountPanel.hidden = true; $("comingSoonPanel").hidden = true; }
+function hideAccount() {
+  accountPanel.hidden = true;
+  $("comingSoonPanel").hidden = true;
+}
 function setGreeting() {
   const firstName = currentUser ? (currentUser.full_name || currentUser.name || "there").split(" ")[0] : "";
   $("welcomeGreeting").textContent = currentUser ? `Welcome, ${firstName}` : "Welcome to Yefsa AI";
@@ -576,22 +582,27 @@ userInput.addEventListener("keydown", e => {
   }
 });
 
-// Preserve existing device-only data. Guests can start chatting immediately.
+// Restore account sessions when available. Guests can still start chatting immediately.
 (async function start() {
   const oldChats = localStorage.getItem(LEGACY_CONVERSATIONS_KEY);
   const oldMemories = localStorage.getItem(LEGACY_MEMORY_KEY);
   if (oldChats || oldMemories) console.info("Existing legacy device-only Yefsa AI data was left untouched.");
-  setGreeting();
-  // Do not contact account/database endpoints while sign-in is coming soon.
+
+  token = localStorage.getItem(TOKEN_KEY) || "";
   currentUser = null;
-  token = "";
+  setGreeting();
+
   if ("serviceWorker" in navigator) {
     navigator.serviceWorker.register("./service-worker.js")
       .catch(err => console.warn("Service worker registration failed:", err));
   }
+
+  if (token) await refreshAccount();
+
   if (currentUser) {
     homeScreen.hidden = true;
     chatScreen.hidden = false;
+    renderAccountPanel();
     userInput.focus();
   } else {
     homeScreen.hidden = false;
