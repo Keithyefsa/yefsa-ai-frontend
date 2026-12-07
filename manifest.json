@@ -4,8 +4,8 @@
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#111827",
-  "theme_color": "#111827",
+  "background_color": "#050B1E",
+  "theme_color": "#050B1E",
   "description": "YefsaTech AI assistant",
   "icons": [
     {

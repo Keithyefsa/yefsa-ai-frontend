@@ -1,5 +1,5 @@
 
-const CACHE_NAME = "yefsa-ai-independent-v6";
+const CACHE_NAME = "yefsa-ai-independent-v7";
 
 const FILES_TO_CACHE = [
     "./",
@@ -8,7 +8,9 @@ const FILES_TO_CACHE = [
     "./script.js",
     "./manifest.json",
     "./yefsatech-icon-192.png",
-    "./yefsatech-icon-512.png"
+    "./yefsatech-icon-512.png",
+    "./yefsatech-logo.png",
+    "./yefsatech-tower.jpg"
 ];
 
 self.addEventListener("install", event => {
