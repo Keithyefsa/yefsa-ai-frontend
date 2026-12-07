@@ -17,7 +17,7 @@ const nameField = $("nameField"), accountSignedIn = $("accountSignedIn");
 const accountUserLabel = $("accountUserLabel"), switchAccountMode = $("switchAccountMode");
 const historyPanel = $("historyPanel"), historyList = $("historyList");
 
-let token = localStorage.getItem(TOKEN_KEY) || "";
+let token = ""; // Accounts are temporarily disabled; guest chat remains available.
 let currentUser = null;
 let cloudConversations = [];
 let guestConversations = loadGuestChats();
@@ -38,7 +38,7 @@ function saveGuestChats() {
 function authHeaders(json = true) {
   const headers = {};
   if (json) headers["Content-Type"] = "application/json";
-  if (token) headers.Authorization = `Bearer ${token}`;
+  if (token && currentUser) headers.Authorization = `Bearer ${token}`;
   return headers;
 }
 async function api(path, options = {}) {
@@ -66,15 +66,13 @@ function setToken(value) {
   else localStorage.removeItem(TOKEN_KEY);
 }
 function showAccount() {
-  accountPanel.hidden = false;
-  accountError.textContent = "";
-  renderAccountPanel();
+  $("comingSoonPanel").hidden = false;
 }
-function hideAccount() { accountPanel.hidden = true; }
+function hideAccount() { accountPanel.hidden = true; $("comingSoonPanel").hidden = true; }
 function setGreeting() {
   const firstName = currentUser ? (currentUser.full_name || currentUser.name || "there").split(" ")[0] : "";
   $("welcomeGreeting").textContent = currentUser ? `Welcome, ${firstName}` : "Welcome to Yefsa AI";
-  $("homeAccountBtn").textContent = currentUser ? "My Account" : "Sign in / Sync";
+  $("homeAccountBtn").textContent = "Sign in";
 }
 function renderAccountPanel() {
   const signedIn = Boolean(currentUser);
@@ -221,6 +219,7 @@ $("homeAccountBtn").addEventListener("click", showAccount);
 $("accountMenuBtn").addEventListener("click", () => { $("dropdownMenu").hidden = true; showAccount(); });
 $("closeAccountBtn").addEventListener("click", hideAccount);
 $("closeAccountGuest").addEventListener("click", hideAccount);
+$("closeComingSoonBtn").addEventListener("click", hideAccount);
 switchAccountMode.addEventListener("click", () => {
   accountMode = accountMode === "login" ? "register" : "login";
   accountError.textContent = "";
@@ -296,7 +295,6 @@ $("memoriesBtn").addEventListener("click", async () => {
   $("dropdownMenu").hidden = true;
   if (!currentUser) {
     showAccount();
-    accountError.textContent = "Sign in is optional. Create an account to use cloud-saved memories.";
     return;
   }
   try {
@@ -440,7 +438,9 @@ userInput.addEventListener("keydown", e => {
   const oldMemories = localStorage.getItem(LEGACY_MEMORY_KEY);
   if (oldChats || oldMemories) console.info("Existing legacy device-only Yefsa AI data was left untouched.");
   setGreeting();
-  await refreshAccount();
+  // Do not contact account/database endpoints while sign-in is coming soon.
+  currentUser = null;
+  token = "";
   if ("serviceWorker" in navigator) {
     navigator.serviceWorker.register("./service-worker.js")
       .catch(err => console.warn("Service worker registration failed:", err));

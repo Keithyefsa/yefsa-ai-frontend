@@ -10,7 +10,7 @@
   <link rel="manifest" href="manifest.json">
   <link rel="apple-touch-icon" href="./yefsatech-icon-192.png">
   <style>
-    .account-top{position:absolute;right:18px;top:18px;z-index:5}
+    .coming-soon-panel{position:fixed;inset:0;background:#020817d9;z-index:50;display:grid;place-items:center;padding:18px}.coming-soon-card{width:min(100%,380px);background:#111f35;border:1px solid #30435f;border-radius:18px;padding:28px 24px;text-align:center;color:#fff;box-shadow:0 20px 60px #0008}.coming-soon-card h2{margin:0 0 10px;font-size:25px}.coming-soon-card p{color:#b8c6d9;font-size:14px;line-height:1.6}.coming-soon-card button{margin-top:12px;border:0;background:#2563eb;color:#fff;border-radius:10px;padding:11px 22px;font-weight:600;cursor:pointer}.account-top{position:absolute;right:18px;top:18px;z-index:5}
     .account-top button,.account-actions button{border:1px solid #334155;background:#17243a;color:#fff;border-radius:10px;padding:10px 14px;cursor:pointer}
     .account-panel{position:fixed;inset:0;background:#020817d9;z-index:30;display:grid;place-items:center;padding:18px}
     .account-card{width:min(100%,420px);background:#111f35;border:1px solid #30435f;border-radius:18px;padding:24px;color:#fff;box-shadow:0 20px 60px #0008}
@@ -47,7 +47,7 @@
         <button id="newChatBtn" type="button">➕ New Chat</button>
         <button id="deleteChatBtn" type="button">🗑️ Delete Chat</button>
         <button id="historyBtn" type="button">🕘 Chat History</button>
-        <button id="accountMenuBtn" type="button">👤 My Account</button>
+        <button id="accountMenuBtn" type="button">👤 Sign in</button>
         <button id="memoriesBtn" type="button">🧠 Saved Memories</button>
         <a href="https://wa.me/256746493603" target="_blank" rel="noopener noreferrer">🟢 Chat with Developer</a>
       </div>
@@ -80,6 +80,14 @@
       <button id="switchAccountMode" class="account-switch" type="button">Create a new account</button>
     </form>
     <p class="account-info">An account is optional. Guest chats stay on this device. Sign in to save future chats and memories to your Yefsa AI account, separate from BMY.</p>
+  </section>
+</div>
+
+<div id="comingSoonPanel" class="coming-soon-panel" hidden role="dialog" aria-modal="true" aria-labelledby="comingSoonTitle">
+  <section class="coming-soon-card">
+    <h2 id="comingSoonTitle">Sign in coming soon</h2>
+    <p>Yefsa AI is currently available to everyone without an account. Account sign-in and conversation syncing are coming soon.</p>
+    <button id="closeComingSoonBtn" type="button">Continue chatting</button>
   </section>
 </div>
 
