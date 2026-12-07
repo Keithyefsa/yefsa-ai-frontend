@@ -1,7 +1,7 @@
 "use strict";
 
 // Yefsa AI: guest chat works immediately; accounts are optional for cloud sync.
-const API_BASE_URL = "https://yefsa-ai-backend-1.onrender.com";
+const API_BASE_URL = "https://api.yefsatech.online";
 const TOKEN_KEY = "yefsa_ai_account_token_v1";
 const GUEST_CHATS_KEY = "yefsa_ai_guest_chats_v1";
 const LEGACY_CONVERSATIONS_KEY = "yefsa_ai_conversations_v1";
