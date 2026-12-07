@@ -18,4 +18,4 @@ The OpenRouter API key must be configured privately in the backend Render Enviro
 Upload the contents of this folder to the root of `Keithyefsa/yefsa-ai-frontend` on the `main` branch. Keep GitHub Pages enabled from `main` / root.
 
 
-Account sign-in is temporarily disabled and displays a Coming Soon message. Guest chat remains available without an account.
+Account signin is temporarily disabled and displays a Coming Soon message. Guest chat remains available without an account.
