@@ -94,10 +94,153 @@ function renderAccountPanel() {
     switchAccountMode.textContent = accountMode === "register" ? "Already have an account? Sign in" : "Create a new account";
   }
 }
+function appendInlineMarkdown(parent, source) {
+  // Safe inline Markdown renderer: creates DOM nodes and never injects raw HTML.
+  const pattern = /(`[^`\n]+`|\*\*[^*\n]+\*\*|__[^_\n]+__|\*[^*\n]+\*|_[^_\n]+_|~~[^~\n]+~~|\[[^\]]+\]\((?:https?:\/\/)[^)]+\))/g;
+  let last = 0;
+  let match;
+
+  while ((match = pattern.exec(source)) !== null) {
+    if (match.index > last) {
+      parent.appendChild(document.createTextNode(source.slice(last, match.index)));
+    }
+
+    const token = match[0];
+    let node = null;
+
+    if (token.startsWith("`")) {
+      node = document.createElement("code");
+      node.textContent = token.slice(1, -1);
+    } else if (token.startsWith("**") || token.startsWith("__")) {
+      node = document.createElement("strong");
+      node.textContent = token.slice(2, -2);
+    } else if (token.startsWith("~~")) {
+      node = document.createElement("del");
+      node.textContent = token.slice(2, -2);
+    } else if (token.startsWith("*") || token.startsWith("_")) {
+      node = document.createElement("em");
+      node.textContent = token.slice(1, -1);
+    } else {
+      const linkMatch = token.match(/^\[([^\]]+)\]\((https?:\/\/[^)]+)\)$/);
+      if (linkMatch) {
+        node = document.createElement("a");
+        node.textContent = linkMatch[1];
+        node.href = linkMatch[2];
+        node.target = "_blank";
+        node.rel = "noopener noreferrer";
+      }
+    }
+
+    if (node) parent.appendChild(node);
+    else parent.appendChild(document.createTextNode(token));
+    last = pattern.lastIndex;
+  }
+
+  if (last < source.length) {
+    parent.appendChild(document.createTextNode(source.slice(last)));
+  }
+}
+
+function renderMarkdown(container, markdown) {
+  const source = String(markdown ?? "").replace(/\r\n?/g, "\n");
+  const lines = source.split("\n");
+  let i = 0;
+  let paragraph = [];
+
+  function flushParagraph() {
+    if (!paragraph.length) return;
+    const p = document.createElement("p");
+    appendInlineMarkdown(p, paragraph.join(" "));
+    container.appendChild(p);
+    paragraph = [];
+  }
+
+  while (i < lines.length) {
+    const line = lines[i];
+
+    if (!line.trim()) {
+      flushParagraph();
+      i++;
+      continue;
+    }
+
+    const fence = line.match(/^\s*```(\w*)\s*$/);
+    if (fence) {
+      flushParagraph();
+      i++;
+      const codeLines = [];
+      while (i < lines.length && !/^\s*```\s*$/.test(lines[i])) {
+        codeLines.push(lines[i]);
+        i++;
+      }
+      if (i < lines.length) i++;
+      const pre = document.createElement("pre");
+      const code = document.createElement("code");
+      code.textContent = codeLines.join("\n");
+      pre.appendChild(code);
+      container.appendChild(pre);
+      continue;
+    }
+
+    const heading = line.match(/^\s{0,3}(#{1,6})\s+(.+?)\s*#*\s*$/);
+    if (heading) {
+      flushParagraph();
+      const h = document.createElement(`h${heading[1].length}`);
+      appendInlineMarkdown(h, heading[2]);
+      container.appendChild(h);
+      i++;
+      continue;
+    }
+
+    if (/^\s*(---+|___+|\*\*\*+)\s*$/.test(line)) {
+      flushParagraph();
+      container.appendChild(document.createElement("hr"));
+      i++;
+      continue;
+    }
+
+    const quote = line.match(/^\s*>\s?(.*)$/);
+    if (quote) {
+      flushParagraph();
+      const blockquote = document.createElement("blockquote");
+      const q = document.createElement("p");
+      appendInlineMarkdown(q, quote[1]);
+      blockquote.appendChild(q);
+      container.appendChild(blockquote);
+      i++;
+      continue;
+    }
+
+    const unordered = line.match(/^\s*[-*+]\s+(.+)$/);
+    const ordered = line.match(/^\s*\d+[.)]\s+(.+)$/);
+    if (unordered || ordered) {
+      flushParagraph();
+      const list = document.createElement(unordered ? "ul" : "ol");
+      while (i < lines.length) {
+        const itemMatch = lines[i].match(unordered ? /^\s*[-*+]\s+(.+)$/ : /^\s*\d+[.)]\s+(.+)$/);
+        if (!itemMatch) break;
+        const li = document.createElement("li");
+        appendInlineMarkdown(li, itemMatch[1]);
+        list.appendChild(li);
+        i++;
+      }
+      container.appendChild(list);
+      continue;
+    }
+
+    paragraph.push(line.trim());
+    i++;
+  }
+
+  flushParagraph();
+}
+
 function addMessage(text, sender) {
   const el = document.createElement("div");
-  el.className = `message ${sender === "user" ? "user" : "bot"}`;
-  el.textContent = text;
+  const isUser = sender === "user";
+  el.className = `message ${isUser ? "user" : "bot"}`;
+  if (isUser) el.textContent = String(text ?? "");
+  else renderMarkdown(el, text);
   chatBox.appendChild(el);
   chatBox.scrollTop = chatBox.scrollHeight;
   return el;
@@ -404,8 +547,9 @@ async function sendMessage() {
         method: "POST",
         body: JSON.stringify({ message, history })
       });
-      thinking.textContent = result.reply;
+      thinking.textContent = "";
       thinking.classList.remove("thinking");
+      renderMarkdown(thinking, result.reply);
       guestChat.messages.push({ role: "assistant", text: result.reply });
       guestChat.updated_at = new Date().toISOString();
       saveGuestChats();

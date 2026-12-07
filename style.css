@@ -880,3 +880,59 @@ input:focus-visible {
 /* ==========================================
    END OF YEFSATECH THEME
 ========================================== */
+
+
+/* Markdown formatting inside Yefsa AI assistant replies */
+.message.bot > :first-child { margin-top: 0; }
+.message.bot > :last-child { margin-bottom: 0; }
+.message.bot p { margin: 0 0 0.85em; line-height: 1.7; }
+.message.bot h1,
+.message.bot h2,
+.message.bot h3,
+.message.bot h4,
+.message.bot h5,
+.message.bot h6 {
+    margin: 1.15em 0 0.55em;
+    line-height: 1.3;
+    font-weight: 700;
+    color: #ffffff;
+}
+.message.bot h1 { font-size: 1.35em; }
+.message.bot h2 { font-size: 1.22em; }
+.message.bot h3 { font-size: 1.1em; }
+.message.bot strong { color: #ffffff; font-weight: 700; }
+.message.bot em { font-style: italic; }
+.message.bot ul,
+.message.bot ol { margin: 0.35em 0 0.95em; padding-left: 1.5em; }
+.message.bot li { margin: 0.28em 0; padding-left: 0.12em; }
+.message.bot blockquote {
+    margin: 0.8em 0;
+    padding: 0.15em 0 0.15em 0.85em;
+    border-left: 3px solid #22d3ee;
+    color: #c9d8ec;
+}
+.message.bot code {
+    padding: 0.12em 0.35em;
+    border-radius: 5px;
+    background: rgba(2, 10, 25, 0.75);
+    color: #8be9fd;
+    font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+    font-size: 0.9em;
+}
+.message.bot pre {
+    max-width: 100%;
+    overflow-x: auto;
+    margin: 0.8em 0;
+    padding: 0.85em;
+    border: 1px solid rgba(34, 211, 238, 0.2);
+    border-radius: 10px;
+    background: rgba(2, 10, 25, 0.8);
+    white-space: pre;
+}
+.message.bot pre code { padding: 0; background: transparent; }
+.message.bot a { color: #67e8f9; text-decoration: underline; overflow-wrap: anywhere; }
+.message.bot hr {
+    border: 0;
+    border-top: 1px solid rgba(148, 163, 184, 0.35);
+    margin: 1em 0;
+}
