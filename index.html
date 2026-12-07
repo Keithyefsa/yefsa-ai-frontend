@@ -2,97 +2,112 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#030B20">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#050B1E">
   <title>Yefsa AI | YEFSATECH</title>
   <meta name="description" content="Yefsa AI, your intelligent assistant by YEFSATECH.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@600;700;800&display=swap">
   <link rel="stylesheet" href="style.css">
   <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/png" href="./yefsatech-icon-192.png">
   <link rel="apple-touch-icon" href="./yefsatech-icon-192.png">
-  <style>
-    .coming-soon-panel{position:fixed;inset:0;background:#020817d9;z-index:50;display:grid;place-items:center;padding:18px}.coming-soon-card{width:min(100%,380px);background:#111f35;border:1px solid #30435f;border-radius:18px;padding:28px 24px;text-align:center;color:#fff;box-shadow:0 20px 60px #0008}.coming-soon-card h2{margin:0 0 10px;font-size:25px}.coming-soon-card p{color:#b8c6d9;font-size:14px;line-height:1.6}.coming-soon-card button{margin-top:12px;border:0;background:#2563eb;color:#fff;border-radius:10px;padding:11px 22px;font-weight:600;cursor:pointer}.account-top{position:absolute;right:18px;top:18px;z-index:5}
-    .account-top button,.account-actions button{border:1px solid #334155;background:#17243a;color:#fff;border-radius:10px;padding:10px 14px;cursor:pointer}
-    .account-panel{position:fixed;inset:0;background:#020817d9;z-index:30;display:grid;place-items:center;padding:18px}
-    .account-card{width:min(100%,420px);background:#111f35;border:1px solid #30435f;border-radius:18px;padding:24px;color:#fff;box-shadow:0 20px 60px #0008}
-    .account-card h2{margin:0 0 8px}.account-card p{color:#b8c6d9;font-size:14px}
-    .account-card label{display:block;margin:12px 0 6px;font-size:13px;color:#dbeafe}
-    .account-card input{width:100%;box-sizing:border-box;padding:12px;border:1px solid #3a4c66;border-radius:9px;background:#0b1628;color:white}
-    .account-actions{display:flex;gap:9px;margin-top:16px;flex-wrap:wrap}.account-actions .primary{background:#2563eb;border-color:#2563eb}
-    .account-error{color:#fca5a5!important;min-height:18px}.account-switch{color:#67e8f9;text-decoration:underline;cursor:pointer;background:none;border:0;padding:8px 0}
-    .account-info{font-size:12px;color:#9fb0c7;margin-top:12px}.account-status{font-size:12px;color:#a5f3fc;margin-right:10px}
-    .history-item{display:block;width:100%;text-align:left;background:#142238;color:#e5edf8;border:1px solid #30435f;border-radius:9px;padding:11px;margin:7px 0;cursor:pointer}
-    .message{white-space:pre-wrap;overflow-wrap:anywhere}.message.user{margin-left:auto}.message.bot{margin-right:auto}
-    [hidden]{display:none!important}
-  </style>
 </head>
 <body>
+<div class="backdrop" aria-hidden="true"></div>
+
 <main id="homeScreen">
   <div class="account-top"><button id="homeAccountBtn" type="button">Sign in</button></div>
-  <div class="welcome-section"><h1 id="welcomeGreeting">Welcome</h1></div>
+
+  <div class="welcome-section">
+    <img class="brand-logo" src="yefsatech-logo.png" alt="YefsaTech" width="84" height="84">
+    <h1 id="welcomeGreeting">Welcome</h1>
+    <p class="welcome-sub">Ask questions, draft messages and get work done with your YefsaTech assistant.</p>
+  </div>
+
   <section class="home-features">
     <button id="openYefsaAiBtn" class="feature-card yefsa-card" type="button">
-      <div class="feature-icon">💬</div><strong>Yefsa AI</strong><span>Your personal AI assistant</span>
+      <span class="feature-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.6A8 8 0 1 1 21 12Z"/></svg>
+      </span>
+      <strong>Yefsa AI</strong>
+      <span class="feature-text">Your personal AI assistant</span>
     </button>
   </section>
-  <footer class="home-footer">POWERED BY YEFSATECH</footer>
+
+  <footer class="home-footer">Powered by YefsaTech</footer>
 </main>
 
 <main id="chatScreen" class="app-screen" hidden>
   <header class="app-header">
-    <button id="backHomeFromChatBtn" class="back-btn" type="button">←</button>
-    <h1>Yefsa AI</h1>
+    <button id="backHomeFromChatBtn" class="back-btn" type="button" aria-label="Back to home">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+    </button>
+    <div class="header-title">
+      <img src="yefsatech-logo.png" alt="" width="30" height="30">
+      <h1>Yefsa AI</h1>
+    </div>
     <div class="menu-container">
-      <button id="menuBtn" class="menu-btn" type="button">☰</button>
+      <button id="menuBtn" class="menu-btn" type="button" aria-label="Open menu" aria-haspopup="true">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
       <div id="dropdownMenu" class="dropdown-menu" hidden>
-        <button id="newChatBtn" type="button">➕ New Chat</button>
-        <button id="deleteChatBtn" type="button">🗑️ Delete Chat</button>
-        <button id="historyBtn" type="button">🕘 Chat History</button>
-        <button id="accountMenuBtn" type="button">👤 Sign in</button>
-        <button id="memoriesBtn" type="button">🧠 Saved Memories</button>
-        <a href="https://wa.me/256746493603" target="_blank" rel="noopener noreferrer">🟢 Chat with Developer</a>
+        <button id="newChatBtn" type="button">New chat</button>
+        <button id="historyBtn" type="button">Chat history</button>
+        <button id="memoriesBtn" type="button">Saved memories</button>
+        <button id="accountMenuBtn" type="button">Sign in</button>
+        <a href="https://wa.me/256746493603" target="_blank" rel="noopener noreferrer">Chat with developer</a>
+        <button id="deleteChatBtn" class="danger" type="button">Delete chat</button>
       </div>
     </div>
   </header>
+
   <div id="historyPanel" class="history-panel" hidden>
-    <div class="history-header"><h2>Chat History</h2><button id="closeHistoryBtn" type="button">✕</button></div>
+    <div class="history-header"><h2>Chat history</h2><button id="closeHistoryBtn" type="button" aria-label="Close">✕</button></div>
     <div id="historyList" class="history-list"></div>
   </div>
+
   <div class="chat-container">
     <div class="chat-box" id="chatBox"><div class="message bot">Hello! I'm Yefsa AI. You can start chatting immediately, without an account.</div></div>
-    <div class="input-area"><input type="text" id="userInput" placeholder="Message Yefsa AI..." autocomplete="off"><button id="sendBtn" type="button">Send</button></div>
+    <div class="input-area">
+      <input type="text" id="userInput" placeholder="Message Yefsa AI" autocomplete="off" aria-label="Message">
+      <button id="sendBtn" type="button">Send</button>
+    </div>
   </div>
 </main>
 
-<div id="accountPanel" class="account-panel" hidden>
-  <section class="account-card">
+<div id="accountPanel" class="overlay account-panel" hidden>
+  <section class="dialog account-card">
     <h2 id="accountTitle">Your Yefsa AI account</h2>
     <p id="accountDescription">Sign in is optional. Chat immediately, or create an account to sync future conversations and memories.</p>
     <div id="accountSignedIn" hidden>
       <p id="accountUserLabel"></p>
-      <div class="account-actions"><button id="signOutBtn" type="button">Sign out</button><button id="closeAccountBtn" class="primary" type="button">Continue chatting</button></div>
+      <div class="account-actions"><button id="signOutBtn" class="secondary" type="button">Sign out</button><button id="closeAccountBtn" class="primary" type="button">Continue chatting</button></div>
     </div>
     <form id="accountForm">
       <div id="nameField" hidden><label for="accountName">Full name</label><input id="accountName" type="text" maxlength="120" autocomplete="name"></div>
       <label for="accountEmail">Email address</label><input id="accountEmail" type="email" required autocomplete="email">
       <label for="accountPassword">Password</label><input id="accountPassword" type="password" minlength="8" required autocomplete="current-password">
       <p id="accountError" class="account-error" role="alert"></p>
-      <div class="account-actions"><button id="accountSubmit" class="primary" type="submit">Sign in</button><button id="closeAccountGuest" type="button">Continue without account</button></div>
+      <div class="account-actions"><button id="accountSubmit" class="primary" type="submit">Sign in</button><button id="closeAccountGuest" class="secondary" type="button">Continue without account</button></div>
       <button id="switchAccountMode" class="account-switch" type="button">Create a new account</button>
     </form>
     <p class="account-info">An account is optional. Guest chats stay on this device. Sign in to save future chats and memories to your Yefsa AI account, separate from BMY.</p>
   </section>
 </div>
 
-<div id="comingSoonPanel" class="coming-soon-panel" hidden role="dialog" aria-modal="true" aria-labelledby="comingSoonTitle">
-  <section class="coming-soon-card">
+<div id="comingSoonPanel" class="overlay coming-soon-panel" hidden role="dialog" aria-modal="true" aria-labelledby="comingSoonTitle">
+  <section class="dialog coming-soon-card">
+    <img src="yefsatech-logo.png" alt="" width="56" height="56">
     <h2 id="comingSoonTitle">Sign in coming soon</h2>
     <p>Yefsa AI is currently available to everyone without an account. Account sign-in and conversation syncing are coming soon.</p>
-    <button id="closeComingSoonBtn" type="button">Continue chatting</button>
+    <button id="closeComingSoonBtn" class="primary" type="button">Continue chatting</button>
   </section>
 </div>
 
 <div id="memoriesPanel" class="history-panel" hidden>
-  <div class="history-header"><h2>Saved Memories</h2><button id="closeMemoriesBtn" type="button">✕</button></div>
+  <div class="history-header"><h2>Saved memories</h2><button id="closeMemoriesBtn" type="button" aria-label="Close">✕</button></div>
   <div id="memoriesList" class="history-list"></div>
 </div>
 <script src="script.js"></script>
