@@ -9,12 +9,12 @@
   "description": "YefsaTech AI assistant",
   "icons": [
     {
-      "src": "./assets/yefsatech-icon-192.png",
+      "src": "./yefsatech-icon-192.png",
       "sizes": "192x192",
       "type": "image/png"
     },
     {
-      "src": "./assets/yefsatech-icon-512.png",
+      "src": "./yefsatech-icon-512.png",
       "sizes": "512x512",
       "type": "image/png"
     }

@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#0b1220">
+  <meta name="theme-color" content="#030B20">
   <title>Yefsa AI | YEFSATECH</title>
   <meta name="description" content="Yefsa AI, your intelligent assistant by YEFSATECH.">
   <link rel="stylesheet" href="style.css">
   <link rel="manifest" href="manifest.json">
-  <link rel="apple-touch-icon" href="assets/yefsatech-icon-192.png">
+  <link rel="apple-touch-icon" href="./yefsatech-icon-192.png">
   <style>
     .account-top{position:absolute;right:18px;top:18px;z-index:5}
     .account-top button,.account-actions button{border:1px solid #334155;background:#17243a;color:#fff;border-radius:10px;padding:10px 14px;cursor:pointer}
@@ -58,7 +58,7 @@
     <div id="historyList" class="history-list"></div>
   </div>
   <div class="chat-container">
-    <div class="chat-box" id="chatBox"><div class="message bot">Hello! I'm Yefsa AI. Sign in to keep your chats and memories synced across devices.</div></div>
+    <div class="chat-box" id="chatBox"><div class="message bot">Hello! I'm Yefsa AI. You can start chatting immediately, without an account.</div></div>
     <div class="input-area"><input type="text" id="userInput" placeholder="Message Yefsa AI..." autocomplete="off"><button id="sendBtn" type="button">Send</button></div>
   </div>
 </main>
@@ -66,7 +66,7 @@
 <div id="accountPanel" class="account-panel" hidden>
   <section class="account-card">
     <h2 id="accountTitle">Your Yefsa AI account</h2>
-    <p id="accountDescription">Sign in to sync your conversations and saved memories across devices.</p>
+    <p id="accountDescription">Sign in is optional. Chat immediately, or create an account to sync future conversations and memories.</p>
     <div id="accountSignedIn" hidden>
       <p id="accountUserLabel"></p>
       <div class="account-actions"><button id="signOutBtn" type="button">Sign out</button><button id="closeAccountBtn" class="primary" type="button">Continue chatting</button></div>
@@ -76,11 +76,16 @@
       <label for="accountEmail">Email address</label><input id="accountEmail" type="email" required autocomplete="email">
       <label for="accountPassword">Password</label><input id="accountPassword" type="password" minlength="8" required autocomplete="current-password">
       <p id="accountError" class="account-error" role="alert"></p>
-      <div class="account-actions"><button id="accountSubmit" class="primary" type="submit">Sign in</button></div>
+      <div class="account-actions"><button id="accountSubmit" class="primary" type="submit">Sign in</button><button id="closeAccountGuest" type="button">Continue without account</button></div>
       <button id="switchAccountMode" class="account-switch" type="button">Create a new account</button>
     </form>
-    <p class="account-info">Your Yefsa AI account is separate from BMY. Use a separate password and keep it private.</p>
+    <p class="account-info">An account is optional. Guest chats stay on this device. Sign in to save future chats and memories to your Yefsa AI account, separate from BMY.</p>
   </section>
+</div>
+
+<div id="memoriesPanel" class="history-panel" hidden>
+  <div class="history-header"><h2>Saved Memories</h2><button id="closeMemoriesBtn" type="button">✕</button></div>
+  <div id="memoriesList" class="history-list"></div>
 </div>
 <script src="script.js"></script>
 </body>
