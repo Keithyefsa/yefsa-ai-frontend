@@ -1,12 +1,12 @@
 {
-  "name": "YefsaTech",
-  "short_name": "YefsaTech",
+  "name": "Yefsa",
+  "short_name": "Yefsa",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "background_color": "#050B1E",
   "theme_color": "#050B1E",
-  "description": "YefsaTech AI assistant",
+  "description": "Yefsa AI assistant",
   "icons": [
     {
       "src": "./yefsatech-icon-192.png",
