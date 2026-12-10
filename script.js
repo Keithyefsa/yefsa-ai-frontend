@@ -531,8 +531,8 @@ async function sendMessage() {
     saveGuestChats();
   }
   addMessage(message, "user");
-  const thinking = addMessage("Thinking...", "bot");
-  thinking.classList.add("thinking");
+  const typing = addMessage("typing...", "bot");
+  typing.classList.add("typing");
 
   try {
     let result;
@@ -543,7 +543,7 @@ async function sendMessage() {
       });
       activeConversationId = result.conversation_id;
       const conversation = await loadCloudConversation(activeConversationId);
-      thinking.remove();
+      typing.remove();
       if (!conversation.messages.length) addMessage(result.reply, "bot");
     } else {
       const history = guestChat.messages
