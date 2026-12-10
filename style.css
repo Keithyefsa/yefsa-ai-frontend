@@ -406,8 +406,15 @@ a:focus-visible {
     border-bottom-right-radius: 4px;
 }
 
-.thinking { animation: thinkingPulse 1s ease-in-out infinite alternate; }
-@keyframes thinkingPulse { from { opacity: 0.5; } to { opacity: 1; } }
+.message.typing {
+    animation: typingPulse 1s ease-in-out infinite alternate;
+    opacity: 0.65;
+}
+
+@keyframes typingPulse {
+    from { opacity: 0.45; }
+    to { opacity: 1; }
+}
 
 .input-area {
     position: sticky;
