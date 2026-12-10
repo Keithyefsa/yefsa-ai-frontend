@@ -502,13 +502,18 @@ async function sendMessage() {
 
   const guestChat = currentUser ? null : activeGuestChat();
   const rememberMatch = message.match(/^remember that\s+(.+)/i);
+
   if (rememberMatch && currentUser) {
     sending = true;
     sendBtn.disabled = true;
     userInput.value = "";
     addMessage(message, "user");
+
     try {
-      await api("/memory", { method: "POST", body: JSON.stringify({ memory: rememberMatch[1].trim() }) });
+      await api("/memory", {
+        method: "POST",
+        body: JSON.stringify({ memory: rememberMatch[1].trim() })
+      });
       addMessage("Saved to your Yefsa AI cloud memory.", "bot");
     } catch (error) {
       addMessage(`I couldn't save that memory: ${error.message}`, "bot");
@@ -523,6 +528,7 @@ async function sendMessage() {
   sending = true;
   sendBtn.disabled = true;
   userInput.value = "";
+
   const targetMessages = currentUser ? null : guestChat.messages;
   if (targetMessages) {
     targetMessages.push({ role: "user", text: message });
@@ -530,42 +536,66 @@ async function sendMessage() {
     guestChat.updated_at = new Date().toISOString();
     saveGuestChats();
   }
+
   addMessage(message, "user");
-  const typing = addMessage("typing...", "bot");
+  const typing = addMessage("Typing...", "bot");
   typing.classList.add("typing");
 
   try {
     let result;
+
     if (currentUser) {
       result = await api("/chat", {
         method: "POST",
         body: JSON.stringify({ message, conversation_id: activeConversationId })
       });
+
       activeConversationId = result.conversation_id;
       const conversation = await loadCloudConversation(activeConversationId);
       typing.remove();
-      if (!conversation.messages.length) addMessage(result.reply, "bot");
+
+      // Normally the saved conversation includes the new assistant reply.
+      // Keep a fallback in case the server returns an empty message list.
+      if (!conversation.messages.length && result.reply) {
+        addMessage(result.reply, "bot");
+      }
     } else {
       const history = guestChat.messages
-        .filter(m => m.role === "user" || m.role === "assistant")
-        .map(m => ({ role: m.role, content: m.text ?? m.content ?? "" }));
+        .filter(item => item.role === "user" || item.role === "assistant")
+        .map(item => ({
+          role: item.role,
+          content: item.text ?? item.content ?? ""
+        }));
+
       result = await api("/chat", {
         method: "POST",
         body: JSON.stringify({ message, history })
       });
-      thinking.textContent = "";
-      thinking.classList.remove("typing");
+
+      // Replace the temporary typing indicator with the formatted AI reply.
+      typing.replaceChildren();
+      typing.classList.remove("typing");
       renderMarkdown(typing, result.reply);
+
       guestChat.messages.push({ role: "assistant", text: result.reply });
       guestChat.updated_at = new Date().toISOString();
       saveGuestChats();
       renderHistory();
     }
   } catch (error) {
-    typing.textContent = error.message;
-    thinking.classList.remove("typing");
+    // The indicator may have been detached when a cloud conversation reloaded.
+    if (typing.isConnected) {
+      typing.classList.remove("typing");
+      typing.textContent = error.message;
+    } else {
+      addMessage(error.message, "bot");
+    }
+
     if (targetMessages) {
-      targetMessages.push({ role: "assistant", text: `Sorry, I couldn't respond: ${error.message}` });
+      targetMessages.push({
+        role: "assistant",
+        text: `Sorry, I couldn't respond: ${error.message}`
+      });
       saveGuestChats();
     }
   } finally {
