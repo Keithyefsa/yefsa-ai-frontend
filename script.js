@@ -554,16 +554,16 @@ async function sendMessage() {
         body: JSON.stringify({ message, history })
       });
       thinking.textContent = "";
-      thinking.classList.remove("thinking");
-      renderMarkdown(thinking, result.reply);
+      thinking.classList.remove("typing");
+      renderMarkdown(typing, result.reply);
       guestChat.messages.push({ role: "assistant", text: result.reply });
       guestChat.updated_at = new Date().toISOString();
       saveGuestChats();
       renderHistory();
     }
   } catch (error) {
-    thinking.textContent = error.message;
-    thinking.classList.remove("thinking");
+    typing.textContent = error.message;
+    thinking.classList.remove("typing");
     if (targetMessages) {
       targetMessages.push({ role: "assistant", text: `Sorry, I couldn't respond: ${error.message}` });
       saveGuestChats();
