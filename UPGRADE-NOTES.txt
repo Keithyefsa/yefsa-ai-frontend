@@ -1,0 +1,14 @@
+YEFSA AI FRONTEND UPGRADE
+
+Replace the existing frontend repository files with the contents of this folder.
+Keep the existing GitHub Pages deployment path and API_BASE_URL.
+
+Changes:
+- Adds safe Markdown table rendering with horizontal scrolling on small screens.
+- Converts common literal <br> tags from model output into line breaks without
+  enabling arbitrary HTML injection.
+- Improves explicit Remember that memory command matching.
+- Updates signed-in account copy to reflect cloud memories and automatic memory.
+
+Existing layout, colors, chat UI, login/register flow, guest mode, typing indicator,
+conversation history, and API base URL are retained.
