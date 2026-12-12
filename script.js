@@ -17,7 +17,7 @@ const nameField = $("nameField"), accountSignedIn = $("accountSignedIn");
 const accountUserLabel = $("accountUserLabel"), switchAccountMode = $("switchAccountMode");
 const historyPanel = $("historyPanel"), historyList = $("historyList");
 
-let token = ""; // Accounts are temporarily disabled; guest chat remains available.
+let token = ""; // Signed-in accounts enable cloud chat and personal memory.
 let currentUser = null;
 let cloudConversations = [];
 let guestConversations = loadGuestChats();
@@ -86,7 +86,7 @@ function renderAccountPanel() {
   accountForm.hidden = signedIn;
   if (signedIn) {
     accountTitle.textContent = "Your Yefsa AI account";
-    accountDescription.textContent = "Your future conversations and saved memories can sync through your account.";
+    accountDescription.textContent = "Your conversations and saved memories are synced to your account. Yefsa AI can also save useful, non-sensitive details from your chats.";
     accountUserLabel.textContent = `${currentUser.full_name || currentUser.name} · ${currentUser.email}`;
   } else {
     accountTitle.textContent = accountMode === "register" ? "Create your account" : "Sign in to sync";
@@ -148,7 +148,8 @@ function appendInlineMarkdown(parent, source) {
 }
 
 function renderMarkdown(container, markdown) {
-  const source = String(markdown ?? "").replace(/\r\n?/g, "\n");
+  // Normalize common line-break tags emitted by some models without allowing arbitrary HTML.
+  const source = String(markdown ?? "").replace(/<br\s*\/?\s*>/gi, "\n").replace(/\r\n?/g, "\n");
   const lines = source.split("\n");
   let i = 0;
   let paragraph = [];
@@ -202,6 +203,48 @@ function renderMarkdown(container, markdown) {
       flushParagraph();
       container.appendChild(document.createElement("hr"));
       i++;
+      continue;
+    }
+
+    // GitHub-flavoured Markdown table: header row followed by a separator row.
+    const splitTableRow = (value) => {
+      let row = value.trim();
+      if (row.startsWith("|")) row = row.slice(1);
+      if (row.endsWith("|")) row = row.slice(0, -1);
+      return row.split(/\|/).map(cell => cell.replace(/\\\|/g, "|").trim());
+    };
+    if (line.includes("|") && i + 1 < lines.length && /^\s*\|?\s*:?-{3,}:?\s*(\|\s*:?-{3,}:?\s*)+\|?\s*$/.test(lines[i + 1])) {
+      flushParagraph();
+      const headers = splitTableRow(line);
+      i += 2; // consume header and alignment separator
+      const tableWrap = document.createElement("div");
+      tableWrap.className = "markdown-table-wrap";
+      const table = document.createElement("table");
+      table.className = "markdown-table";
+      const thead = document.createElement("thead");
+      const headerRow = document.createElement("tr");
+      headers.forEach(value => {
+        const th = document.createElement("th");
+        appendInlineMarkdown(th, value);
+        headerRow.appendChild(th);
+      });
+      thead.appendChild(headerRow);
+      table.appendChild(thead);
+      const tbody = document.createElement("tbody");
+      while (i < lines.length && lines[i].trim() && lines[i].includes("|")) {
+        const cells = splitTableRow(lines[i]);
+        const tr = document.createElement("tr");
+        headers.forEach((_, index) => {
+          const td = document.createElement("td");
+          appendInlineMarkdown(td, cells[index] || "");
+          tr.appendChild(td);
+        });
+        tbody.appendChild(tr);
+        i++;
+      }
+      table.appendChild(tbody);
+      tableWrap.appendChild(table);
+      container.appendChild(tableWrap);
       continue;
     }
 
@@ -501,7 +544,7 @@ async function sendMessage() {
   if (!currentUser && !activeGuestChat()) makeGuestChat();
 
   const guestChat = currentUser ? null : activeGuestChat();
-  const rememberMatch = message.match(/^remember that\s+(.+)/i);
+  const rememberMatch = message.match(/^(?:please\s+)?remember(?:\s+that)?\s*[:,-]?\s+(.+)/i);
 
   if (rememberMatch && currentUser) {
     sending = true;
