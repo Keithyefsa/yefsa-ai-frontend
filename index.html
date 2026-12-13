@@ -5,7 +5,20 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#050B1E">
   <title>Yefsa AI | YEFSATECH</title>
-  <meta name="description" content="Yefsa AI, your intelligent assistant by YEFSATECH.">
+  <meta name="description" content="Meet Yefsa AI, your intelligent assistant by YefsaTech. Ask questions, get insights and work smarter.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Yefsa AI | Your Intelligent Assistant">
+  <meta property="og:description" content="Ask questions, get insights and work smarter with Yefsa AI by YefsaTech.">
+  <meta property="og:url" content="https://ai.yefsatech.online/">
+  <meta property="og:image" content="https://ai.yefsatech.online/yefsa-ai-preview.png">
+  <meta property="og:image:secure_url" content="https://ai.yefsatech.online/yefsa-ai-preview.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1734">
+  <meta property="og:image:height" content="907">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Yefsa AI | Your Intelligent Assistant">
+  <meta name="twitter:description" content="Ask questions, get insights and work smarter with Yefsa AI by YefsaTech.">
+  <meta name="twitter:image" content="https://ai.yefsatech.online/yefsa-ai-preview.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@600;700;800&display=swap">
@@ -122,6 +135,20 @@
   <div class="history-header"><h2>Saved memories</h2><button id="closeMemoriesBtn" type="button" aria-label="Close">✕</button></div>
   <div id="memoriesList" class="history-list"></div>
 </div>
+
+<div id="installReminder" class="install-reminder" hidden role="dialog" aria-labelledby="installReminderTitle" aria-describedby="installReminderText">
+  <button id="closeInstallReminder" class="install-reminder-close" type="button" aria-label="Close install reminder">×</button>
+  <div class="install-reminder-icon" aria-hidden="true">↓</div>
+  <div class="install-reminder-copy">
+    <strong id="installReminderTitle">Get the Yefsa AI app</strong>
+    <p id="installReminderText">Install Yefsa AI for quicker access from your home screen.</p>
+  </div>
+  <div class="install-reminder-actions">
+    <button id="installAppBtn" class="primary" type="button">Install App</button>
+    <button id="laterInstallBtn" class="secondary" type="button">Maybe later</button>
+  </div>
+</div>
+
 <script src="script.js"></script>
 </body>
 </html>

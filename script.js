@@ -741,8 +741,74 @@ userInput.addEventListener("keydown", e => {
   }
 });
 
+
+// PWA installation reminder. Browsers require a user gesture before showing
+// their native install prompt, so the reminder itself is custom UI.
+let deferredInstallPrompt = null;
+let installReminderTimer = null;
+let installReminderRetry = null;
+
+function isYefsaAppInstalled() {
+  return window.matchMedia("(display-mode: standalone)").matches ||
+    window.navigator.standalone === true;
+}
+function hideInstallReminder() {
+  $("installReminder").hidden = true;
+}
+function scheduleInstallReminder(delay = 10000) {
+  if (installReminderTimer) clearTimeout(installReminderTimer);
+  if (isYefsaAppInstalled()) return;
+  installReminderTimer = setTimeout(() => {
+    if (!isYefsaAppInstalled()) $("installReminder").hidden = false;
+  }, delay);
+}
+function closeInstallReminderAndRetry() {
+  hideInstallReminder();
+  scheduleInstallReminder(10000);
+}
+window.addEventListener("beforeinstallprompt", event => {
+  event.preventDefault();
+  deferredInstallPrompt = event;
+});
+window.addEventListener("appinstalled", () => {
+  deferredInstallPrompt = null;
+  if (installReminderTimer) clearTimeout(installReminderTimer);
+  if (installReminderRetry) clearTimeout(installReminderRetry);
+  hideInstallReminder();
+});
+let manualInstallInstructionsShown = false;
+$("installAppBtn").addEventListener("click", async () => {
+  if (deferredInstallPrompt) {
+    deferredInstallPrompt.prompt();
+    const choice = await deferredInstallPrompt.userChoice.catch(() => null);
+    deferredInstallPrompt = null;
+    if (choice?.outcome === "accepted") {
+      hideInstallReminder();
+      if (installReminderTimer) clearTimeout(installReminderTimer);
+    } else {
+      closeInstallReminderAndRetry();
+    }
+    return;
+  }
+  if (!manualInstallInstructionsShown) {
+    manualInstallInstructionsShown = true;
+    $("installReminderText").textContent =
+      "To install: open your browser menu and choose Install app or Add to Home screen.";
+    $("installAppBtn").textContent = "Okay";
+  } else {
+    manualInstallInstructionsShown = false;
+    $("installAppBtn").textContent = "Install App";
+    $("installReminderText").textContent =
+      "Install Yefsa AI for quicker access from your home screen.";
+    closeInstallReminderAndRetry();
+  }
+});
+$("laterInstallBtn").addEventListener("click", closeInstallReminderAndRetry);
+$("closeInstallReminder").addEventListener("click", closeInstallReminderAndRetry);
+
 // Restore account sessions when available. Guests can still start chatting immediately.
 (async function start() {
+  if (!isYefsaAppInstalled()) scheduleInstallReminder(10000);
   const oldChats = localStorage.getItem(LEGACY_CONVERSATIONS_KEY);
   const oldMemories = localStorage.getItem(LEGACY_MEMORY_KEY);
   if (oldChats || oldMemories) console.info("Existing legacy device-only Yefsa AI data was left untouched.");

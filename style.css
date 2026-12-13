@@ -763,3 +763,65 @@ input::placeholder { color: #7488AB; }
     -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
 }
 .scroll-latest-btn:hover { background: #1559D6; border-color: var(--cyan); }
+
+
+/* ==========================================
+   YEFSA AI APP INSTALL REMINDER
+========================================== */
+.install-reminder {
+    position: fixed;
+    z-index: 2500;
+    left: 50%;
+    bottom: max(18px, env(safe-area-inset-bottom));
+    transform: translateX(-50%);
+    width: min(560px, calc(100vw - 28px));
+    display: grid;
+    grid-template-columns: 44px minmax(0, 1fr);
+    gap: 10px 13px;
+    align-items: center;
+    padding: 17px 18px;
+    padding-right: 42px;
+    border: 1px solid rgba(44, 200, 245, .48);
+    border-radius: 18px;
+    background: linear-gradient(145deg, rgba(13, 26, 58, .97), rgba(5, 10, 26, .98));
+    box-shadow: 0 18px 55px rgba(0, 0, 0, .48), 0 0 28px rgba(31, 107, 255, .18);
+    -webkit-backdrop-filter: blur(18px);
+    backdrop-filter: blur(18px);
+    animation: installReminderIn .28s ease-out;
+}
+.install-reminder[hidden] { display: none !important; }
+.install-reminder-icon {
+    grid-row: span 2;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 13px;
+    color: var(--cyan);
+    background: rgba(44, 200, 245, .13);
+    border: 1px solid rgba(44, 200, 245, .3);
+    font-size: 28px;
+    font-weight: 800;
+}
+.install-reminder-copy strong { display: block; font-family: var(--font-head); font-size: 15px; }
+.install-reminder-copy p { margin: 3px 0 0; color: var(--muted); font-size: 12.5px; line-height: 1.45; }
+.install-reminder-actions { grid-column: 2; display: flex; flex-wrap: wrap; gap: 8px; }
+.install-reminder-actions button { padding: 8px 13px; font-size: 12.5px; }
+.install-reminder-close {
+    position: absolute;
+    top: 7px;
+    right: 8px;
+    padding: 2px 8px;
+    color: var(--muted);
+    background: transparent;
+    border: 0;
+    font-size: 22px;
+}
+@keyframes installReminderIn {
+    from { opacity: 0; transform: translate(-50%, 12px); }
+    to { opacity: 1; transform: translate(-50%, 0); }
+}
+@media (max-width: 420px) {
+    .install-reminder { bottom: max(12px, env(safe-area-inset-bottom)); padding: 14px 38px 14px 13px; }
+    .install-reminder-copy strong { font-size: 14px; }
+}
