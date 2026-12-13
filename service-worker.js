@@ -1,5 +1,5 @@
 
-const CACHE_NAME = "yefsa-ai-accounts-v4";
+const CACHE_NAME = "yefsa-ai-accounts-v5";
 
 const FILES_TO_CACHE = [
     "./",
@@ -10,7 +10,8 @@ const FILES_TO_CACHE = [
     "./yefsatech-icon-192.png",
     "./yefsatech-icon-512.png",
     "./yefsatech-logo.png",
-    "./yefsatech-tower.jpg",\n    "./yefsa-ai-preview.png"
+    "./yefsatech-tower.jpg",
+    "./yefsa-ai-preview.png"
 ];
 
 self.addEventListener("install", event => {

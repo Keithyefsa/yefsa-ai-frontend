@@ -3,7 +3,7 @@
 This is the independent Yefsa AI frontend. Visitors can open the chat and send messages without creating an account.
 
 ## Guest and account behaviour
-- Guest chats are stored in that browser's localStorage and are not saved to Neon.
+- Guest chats are stored in that browser's localStorage and are not saved to the cloud database.
 - Sign-in/registration is optional.
 - Signed-in chats and saved memories are stored in the separate Yefsa AI backend database.
 - Guest chat history remains on that device. It is not automatically uploaded when a visitor later signs in.

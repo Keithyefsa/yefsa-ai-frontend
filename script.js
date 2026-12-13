@@ -27,7 +27,7 @@ let accountMode = "login";
 let sending = false;
 let dataLoadingCount = 0;
 
-function showDataLoading(message = "Fetching your data from Neon...") {
+function showDataLoading(message = "Fetching your data...") {
   dataLoadingCount += 1;
   $("dataLoadingText").textContent = message;
   $("dataLoadingOverlay").hidden = false;
@@ -353,7 +353,7 @@ function openChatScreen() {
   updateScrollLatestButton();
 }
 async function loadCloudConversation(id) {
-  return withDataLoading("Loading conversation from Neon...", async () => {
+  return withDataLoading("Loading conversation...", async () => {
   const result = await api(`/conversations/${encodeURIComponent(id)}`, { method: "GET" });
   const messages = (result.messages || []).map(m => ({
     role: m.role,
@@ -374,7 +374,7 @@ async function loadCloudConversation(id) {
   });
 }
 async function loadCloudConversations(preferredId = null) {
-  return withDataLoading("Fetching your saved conversations from Neon...", async () => {
+  return withDataLoading("Fetching your saved conversations...", async () => {
   const result = await api("/conversations", { method: "GET" });
   cloudConversations = result.conversations || [];
   if (!cloudConversations.length) {
@@ -427,7 +427,7 @@ function renderHistory() {
       deleteBtn.textContent = "Deleting...";
       try {
         if (currentUser) {
-          await withDataLoading("Deleting conversation from Neon...", () =>
+          await withDataLoading("Deleting conversation...", () =>
             api(`/conversations/${encodeURIComponent(conversationId)}`, { method: "DELETE" })
           );
           cloudConversations = cloudConversations.filter(item =>
@@ -573,7 +573,7 @@ $("memoriesBtn").addEventListener("click", async () => {
     return;
   }
   try {
-    const result = await withDataLoading("Fetching your saved memories from Neon...", () => api("/memory", { method: "GET" }));
+    const result = await withDataLoading("Fetching your saved memories...", () => api("/memory", { method: "GET" }));
     const list = $("memoriesList");
     list.innerHTML = "";
     if (!(result.memories || []).length) list.textContent = "No saved memories yet. In chat, type: Remember that ...";
@@ -776,30 +776,35 @@ window.addEventListener("appinstalled", () => {
   if (installReminderRetry) clearTimeout(installReminderRetry);
   hideInstallReminder();
 });
-let manualInstallInstructionsShown = false;
 $("installAppBtn").addEventListener("click", async () => {
-  if (deferredInstallPrompt) {
-    deferredInstallPrompt.prompt();
-    const choice = await deferredInstallPrompt.userChoice.catch(() => null);
-    deferredInstallPrompt = null;
+  // The native browser install sheet can only be opened when the browser
+  // has supplied beforeinstallprompt, and this click is the required gesture.
+  const installEvent = deferredInstallPrompt;
+  if (!installEvent) {
+    $("installReminderText").textContent =
+      "App installation is not available in this browser right now.";
+    $("installAppBtn").hidden = true;
+    setTimeout(() => {
+      $("installAppBtn").hidden = false;
+      closeInstallReminderAndRetry();
+    }, 2200);
+    return;
+  }
+
+  deferredInstallPrompt = null;
+  try {
+    installEvent.prompt();
+    const choice = await installEvent.userChoice;
     if (choice?.outcome === "accepted") {
       hideInstallReminder();
       if (installReminderTimer) clearTimeout(installReminderTimer);
     } else {
       closeInstallReminderAndRetry();
     }
-    return;
-  }
-  if (!manualInstallInstructionsShown) {
-    manualInstallInstructionsShown = true;
+  } catch (error) {
+    console.warn("App installation prompt could not be opened:", error);
     $("installReminderText").textContent =
-      "To install: open your browser menu and choose Install app or Add to Home screen.";
-    $("installAppBtn").textContent = "Okay";
-  } else {
-    manualInstallInstructionsShown = false;
-    $("installAppBtn").textContent = "Install App";
-    $("installReminderText").textContent =
-      "Install Yefsa AI for quicker access from your home screen.";
+      "App installation could not be started. Please try again later.";
     closeInstallReminderAndRetry();
   }
 });
@@ -822,7 +827,7 @@ $("closeInstallReminder").addEventListener("click", closeInstallReminderAndRetry
       .catch(err => console.warn("Service worker registration failed:", err));
   }
 
-  if (token) await withDataLoading("Restoring your account and fetching data from Neon...", () => refreshAccount());
+  if (token) await withDataLoading("Restoring your account and fetching your data...", () => refreshAccount());
 
   if (currentUser) {
     homeScreen.hidden = true;
