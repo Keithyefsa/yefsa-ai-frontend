@@ -547,7 +547,21 @@ input::placeholder { color: #7488AB; }
     color: var(--muted);
 }
 
-.history-list { display: flex; flex-direction: column; gap: 8px; margin-top: 14px; }
+ .history-list { display: flex; flex-direction: column; gap: 8px; margin-top: 14px; }
+.history-row { display: flex; align-items: stretch; gap: 8px; min-width: 0; }
+.history-row .history-open-btn { flex: 1; min-width: 0; width: auto; }
+.history-delete-btn {
+    flex: 0 0 auto;
+    align-self: stretch;
+    padding: 8px 12px;
+    color: #FF9A9D;
+    background: rgba(216, 38, 44, 0.18);
+    border: 1px solid rgba(216, 38, 44, 0.45);
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 600;
+}
+.history-delete-btn:disabled { opacity: .65; cursor: wait; }
 
 .history-item {
     display: block;

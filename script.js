@@ -396,11 +396,14 @@ function renderHistory() {
     return;
   }
   list.forEach(c => {
-    const btn = document.createElement("button");
-    btn.className = "history-item";
-    btn.type = "button";
-    btn.textContent = c.title || "New chat";
-    btn.addEventListener("click", async () => {
+    const row = document.createElement("div");
+    row.className = "history-row";
+
+    const openBtn = document.createElement("button");
+    openBtn.className = "history-item history-open-btn";
+    openBtn.type = "button";
+    openBtn.textContent = c.title || "New chat";
+    openBtn.addEventListener("click", async () => {
       historyPanel.hidden = true;
       if (currentUser) {
         try { await loadCloudConversation(c.id ?? c.conversation_id); }
@@ -411,7 +414,56 @@ function renderHistory() {
         renderMessages(c.messages || []);
       }
     });
-    historyList.appendChild(btn);
+
+    const deleteBtn = document.createElement("button");
+    deleteBtn.className = "history-delete-btn";
+    deleteBtn.type = "button";
+    deleteBtn.textContent = "Delete";
+    deleteBtn.setAttribute("aria-label", `Delete conversation: ${c.title || "New chat"}`);
+    deleteBtn.addEventListener("click", async () => {
+      const conversationId = c.id ?? c.conversation_id;
+      if (!confirm("Delete this conversation permanently? This cannot be undone.")) return;
+      deleteBtn.disabled = true;
+      deleteBtn.textContent = "Deleting...";
+      try {
+        if (currentUser) {
+          await withDataLoading("Deleting conversation from Neon...", () =>
+            api(`/conversations/${encodeURIComponent(conversationId)}`, { method: "DELETE" })
+          );
+          cloudConversations = cloudConversations.filter(item =>
+            String(item.id ?? item.conversation_id) !== String(conversationId)
+          );
+          if (String(activeConversationId) === String(conversationId)) {
+            activeConversationId = null;
+            if (cloudConversations.length) {
+              await loadCloudConversation(cloudConversations[0].id ?? cloudConversations[0].conversation_id);
+            } else {
+              renderMessages([{ role: "assistant", text: "Conversation deleted. Start a new chat whenever you're ready." }]);
+            }
+          }
+        } else {
+          guestConversations = guestConversations.filter(item => item.id !== conversationId);
+          saveGuestChats();
+          if (activeGuestChatId === conversationId) {
+            activeGuestChatId = null;
+            if (guestConversations.length) {
+              activeGuestChatId = guestConversations[0].id;
+              renderMessages(guestConversations[0].messages || []);
+            } else {
+              makeGuestChat();
+            }
+          }
+        }
+        renderHistory();
+      } catch (error) {
+        deleteBtn.disabled = false;
+        deleteBtn.textContent = "Delete";
+        alert(`Couldn't delete this conversation: ${error.message}`);
+      }
+    });
+
+    row.append(openBtn, deleteBtn);
+    historyList.appendChild(row);
   });
 }
 async function refreshAccount() {
