@@ -25,6 +25,30 @@ let activeConversationId = null;
 let activeGuestChatId = null;
 let accountMode = "login";
 let sending = false;
+let dataLoadingCount = 0;
+
+function showDataLoading(message = "Fetching your data from Neon...") {
+  dataLoadingCount += 1;
+  $("dataLoadingText").textContent = message;
+  $("dataLoadingOverlay").hidden = false;
+}
+function hideDataLoading() {
+  dataLoadingCount = Math.max(0, dataLoadingCount - 1);
+  if (dataLoadingCount === 0) $("dataLoadingOverlay").hidden = true;
+}
+async function withDataLoading(message, task) {
+  showDataLoading(message);
+  try { return await task(); }
+  finally { hideDataLoading(); }
+}
+function scrollToLatest(smooth = true) {
+  window.scrollTo({ top: document.documentElement.scrollHeight, behavior: smooth ? "smooth" : "auto" });
+  $("scrollLatestBtn").hidden = true;
+}
+function updateScrollLatestButton() {
+  const awayFromLatest = (window.innerHeight + window.scrollY) < (document.documentElement.scrollHeight - 180);
+  $("scrollLatestBtn").hidden = !awayFromLatest || chatScreen.hidden;
+}
 
 function loadGuestChats() {
   try {
@@ -291,7 +315,7 @@ function addMessage(text, sender) {
   if (isUser) el.textContent = String(text ?? "");
   else renderMarkdown(el, text);
   chatBox.appendChild(el);
-  chatBox.scrollTop = chatBox.scrollHeight;
+  requestAnimationFrame(() => { window.scrollTo({ top: document.documentElement.scrollHeight, behavior: "auto" }); updateScrollLatestButton(); });
   return el;
 }
 function renderMessages(messages) {
@@ -300,7 +324,7 @@ function renderMessages(messages) {
     const role = item.role === "user" || item.sender === "user" ? "user" : "bot";
     addMessage(item.text ?? item.content ?? "", role);
   }
-  chatBox.scrollTop = chatBox.scrollHeight;
+  requestAnimationFrame(() => { window.scrollTo({ top: document.documentElement.scrollHeight, behavior: "auto" }); updateScrollLatestButton(); });
 }
 function makeGuestChat() {
   const id = `guest_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
@@ -326,8 +350,10 @@ function openChatScreen() {
   chatScreen.hidden = false;
   hideAccount();
   userInput.focus();
+  updateScrollLatestButton();
 }
 async function loadCloudConversation(id) {
+  return withDataLoading("Loading conversation from Neon...", async () => {
   const result = await api(`/conversations/${encodeURIComponent(id)}`, { method: "GET" });
   const messages = (result.messages || []).map(m => ({
     role: m.role,
@@ -345,8 +371,10 @@ async function loadCloudConversation(id) {
   renderMessages(messages);
   renderHistory();
   return item;
+  });
 }
 async function loadCloudConversations(preferredId = null) {
+  return withDataLoading("Fetching your saved conversations from Neon...", async () => {
   const result = await api("/conversations", { method: "GET" });
   cloudConversations = result.conversations || [];
   if (!cloudConversations.length) {
@@ -358,6 +386,7 @@ async function loadCloudConversations(preferredId = null) {
   const selected = cloudConversations.find(c => String(c.id ?? c.conversation_id) === String(preferredId))
     || cloudConversations[0];
   await loadCloudConversation(selected.id ?? selected.conversation_id);
+  });
 }
 function renderHistory() {
   historyList.innerHTML = "";
@@ -423,6 +452,7 @@ accountForm.addEventListener("submit", async (event) => {
   accountSubmit.disabled = true;
   const payload = { email: $("accountEmail").value.trim(), password: $("accountPassword").value };
   if (accountMode === "register") payload.name = $("accountName").value.trim();
+  showDataLoading(accountMode === "register" ? "Creating your account..." : "Signing in and fetching your data...");
   try {
     const result = await api(accountMode === "register" ? "/auth/register" : "/auth/login", {
       method: "POST", body: JSON.stringify(payload)
@@ -436,6 +466,7 @@ accountForm.addEventListener("submit", async (event) => {
   } catch (error) {
     accountError.textContent = error.message;
   } finally {
+    hideDataLoading();
     accountSubmit.disabled = false;
   }
 });
@@ -490,7 +521,7 @@ $("memoriesBtn").addEventListener("click", async () => {
     return;
   }
   try {
-    const result = await api("/memory", { method: "GET" });
+    const result = await withDataLoading("Fetching your saved memories from Neon...", () => api("/memory", { method: "GET" }));
     const list = $("memoriesList");
     list.innerHTML = "";
     if (!(result.memories || []).length) list.textContent = "No saved memories yet. In chat, type: Remember that ...";
@@ -647,6 +678,9 @@ async function sendMessage() {
     userInput.focus();
   }
 }
+$("scrollLatestBtn").addEventListener("click", () => scrollToLatest(true));
+window.addEventListener("scroll", updateScrollLatestButton, { passive: true });
+window.addEventListener("resize", updateScrollLatestButton);
 sendBtn.addEventListener("click", sendMessage);
 userInput.addEventListener("keydown", e => {
   if (e.key === "Enter" && !e.shiftKey) {
@@ -670,7 +704,7 @@ userInput.addEventListener("keydown", e => {
       .catch(err => console.warn("Service worker registration failed:", err));
   }
 
-  if (token) await refreshAccount();
+  if (token) await withDataLoading("Restoring your account and fetching data from Neon...", () => refreshAccount());
 
   if (currentUser) {
     homeScreen.hidden = true;

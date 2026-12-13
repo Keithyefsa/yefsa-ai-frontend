@@ -712,3 +712,40 @@ input::placeholder { color: #7488AB; }
     .message.bot table.markdown-table th,
     .message.bot table.markdown-table td { padding: 7px 8px; }
 }
+
+
+/* Neon data loading screen */
+.data-loading-overlay {
+    position: fixed; inset: 0; z-index: 10000;
+    display: grid; place-items: center; padding: 24px;
+    background: radial-gradient(ellipse at center, rgba(17,48,111,.25), transparent 58%), rgba(3,8,23,.96);
+    -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+}
+.data-loading-card { width: min(100%, 340px); text-align: center; padding: 28px 22px; }
+.data-loading-card img {
+    display: block; width: 76px; height: 76px; object-fit: contain; margin: 0 auto 18px;
+    border-radius: 22px; box-shadow: 0 0 34px rgba(31,107,255,.28);
+    animation: loadingGlow 1.8s ease-in-out infinite alternate;
+}
+.data-loading-brand { color: #2CC8F5; font-family: var(--font-head); font-size: 23px; font-weight: 800; letter-spacing: .22em; }
+.data-loading-card p { margin: 22px 0 24px; color: #DCE7FF; font-size: 16px; }
+.data-loading-track { width: 100%; height: 4px; overflow: hidden; border-radius: 99px; background: rgba(130,170,255,.16); }
+.data-loading-track span {
+    display: block; width: 38%; height: 100%; border-radius: inherit;
+    background: linear-gradient(90deg, var(--blue), var(--cyan));
+    box-shadow: 0 0 12px rgba(44,200,245,.55); animation: loadingSweep 1.35s ease-in-out infinite;
+}
+@keyframes loadingSweep { 0% { transform: translateX(-110%); } 100% { transform: translateX(280%); } }
+@keyframes loadingGlow { from { box-shadow: 0 0 20px rgba(31,107,255,.18); } to { box-shadow: 0 0 42px rgba(44,200,245,.48); } }
+
+/* Floating shortcut back to the newest chat message */
+.scroll-latest-btn {
+    position: fixed; right: max(18px, env(safe-area-inset-right));
+    bottom: calc(88px + env(safe-area-inset-bottom)); z-index: 1500;
+    display: grid; place-items: center; width: 46px; height: 46px; padding: 0;
+    color: #EAF7FF; background: rgba(18,48,103,.94);
+    border: 1px solid rgba(44,200,245,.55); border-radius: 50%;
+    box-shadow: 0 8px 24px rgba(0,0,0,.42), 0 0 18px rgba(31,107,255,.22);
+    -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+}
+.scroll-latest-btn:hover { background: #1559D6; border-color: var(--cyan); }

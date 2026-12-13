@@ -70,12 +70,24 @@
 
   <div class="chat-container">
     <div class="chat-box" id="chatBox"><div class="message bot">Hello! I'm Yefsa AI. You can start chatting immediately, without an account.</div></div>
+    <button id="scrollLatestBtn" class="scroll-latest-btn" type="button" aria-label="Scroll to latest message" title="Latest message" hidden>
+      <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/><path d="m6 4 6 6 6-6" opacity=".65"/></svg>
+    </button>
     <div class="input-area">
       <input type="text" id="userInput" placeholder="Message Yefsa AI" autocomplete="off" aria-label="Message">
       <button id="sendBtn" type="button">Send</button>
     </div>
   </div>
 </main>
+
+<div id="dataLoadingOverlay" class="data-loading-overlay" hidden role="status" aria-live="polite" aria-atomic="true">
+  <div class="data-loading-card">
+    <img src="yefsatech-logo.png" alt="" width="66" height="66">
+    <div class="data-loading-brand">YEFSA AI</div>
+    <p id="dataLoadingText">Fetching your data...</p>
+    <div class="data-loading-track"><span></span></div>
+  </div>
+</div>
 
 <div id="accountPanel" class="overlay account-panel" hidden>
   <section class="dialog account-card">
