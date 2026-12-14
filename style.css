@@ -826,3 +826,6 @@ input::placeholder { color: #7488AB; }
     .install-reminder { top: max(12px, env(safe-area-inset-top)); padding: 14px 38px 14px 13px; }
     .install-reminder-copy strong { font-size: 14px; }
 }
+
+/* Embedded in yefsatech.online: no back-to-home button, the site provides the way out */
+.embed #backHomeFromChatBtn { display: none; }

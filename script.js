@@ -7,6 +7,11 @@ const GUEST_CHATS_KEY = "yefsa_ai_guest_chats_v1";
 const LEGACY_CONVERSATIONS_KEY = "yefsa_ai_conversations_v1";
 const LEGACY_MEMORY_KEY = "yefsa_ai_memory_v1";
 
+const FIRST_MESSAGE = "Yooo, I'm Yefsa...\n\nLet's chat, ask anything.";
+// ?embed=1 (used by yefsatech.online) opens straight to the chat screen; ?chat=1 does the same without embed tweaks.
+const QUERY = new URLSearchParams(location.search);
+const EMBED = QUERY.has("embed"), OPEN_CHAT = EMBED || QUERY.has("chat");
+if (EMBED) document.documentElement.classList.add("embed");
 const $ = (id) => document.getElementById(id);
 const chatBox = $("chatBox"), userInput = $("userInput"), sendBtn = $("sendBtn");
 const homeScreen = $("homeScreen"), chatScreen = $("chatScreen");
@@ -332,7 +337,7 @@ function makeGuestChat() {
     id,
     title: "New chat",
     updated_at: new Date().toISOString(),
-    messages: [{ role: "assistant", text: "Hello! I'm Yefsa AI. What would you like to work on today?" }]
+    messages: [{ role: "assistant", text: FIRST_MESSAGE }]
   };
   guestConversations.unshift(chat);
   activeGuestChatId = id;
@@ -379,7 +384,7 @@ async function loadCloudConversations(preferredId = null) {
   cloudConversations = result.conversations || [];
   if (!cloudConversations.length) {
     activeConversationId = null;
-    renderMessages([{ role: "assistant", text: "Hello! I'm Yefsa AI. What would you like to work on today?" }]);
+    renderMessages([{ role: "assistant", text: FIRST_MESSAGE }]);
     renderHistory();
     return;
   }
@@ -550,7 +555,7 @@ $("newChatBtn").addEventListener("click", () => {
   if (currentUser) {
     activeConversationId = null;
     activeGuestChatId = null;
-    renderMessages([{ role: "assistant", text: "Hello! I'm Yefsa AI. What would you like to work on today?" }]);
+    renderMessages([{ role: "assistant", text: FIRST_MESSAGE }]);
   } else {
     makeGuestChat();
   }
@@ -813,7 +818,7 @@ $("closeInstallReminder").addEventListener("click", closeInstallReminderAndRetry
 
 // Restore account sessions when available. Guests can still start chatting immediately.
 (async function start() {
-  if (!isYefsaAppInstalled()) scheduleInstallReminder(10000);
+  if (!isYefsaAppInstalled() && !EMBED) scheduleInstallReminder(10000);
   const oldChats = localStorage.getItem(LEGACY_CONVERSATIONS_KEY);
   const oldMemories = localStorage.getItem(LEGACY_MEMORY_KEY);
   if (oldChats || oldMemories) console.info("Existing legacy device-only Yefsa AI data was left untouched.");
@@ -840,6 +845,10 @@ $("closeInstallReminder").addEventListener("click", closeInstallReminderAndRetry
     if (guestConversations.length) {
       activeGuestChatId = guestConversations[0].id;
       renderMessages(guestConversations[0].messages || []);
+    }
+    if (OPEN_CHAT) {
+      if (!activeGuestChat()) makeGuestChat();
+      openChatScreen();
     }
   }
 })();
