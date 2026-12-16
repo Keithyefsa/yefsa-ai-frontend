@@ -831,3 +831,9 @@ input::placeholder { color: #7488AB; }
 .embed #backHomeFromChatBtn { display: none; }
 /* yefsatech.online already shows the Yefsa AI title bar around the embedded chat */
 .embed .app-header { display: none; }
+
+/* Embedded in yefsatech.online: with the app header hidden, keep the message box at the very bottom of the screen */
+.embed #chatScreen:not([hidden]) { display: flex; flex-direction: column; min-height: 100vh; min-height: 100dvh; }
+.embed .chat-container { flex: 1; display: flex; flex-direction: column; padding-bottom: 12px; }
+.embed .chat-box { flex: 1; min-height: 0; }
+.embed .input-area { margin-top: 12px; bottom: max(12px, env(safe-area-inset-bottom)); }
