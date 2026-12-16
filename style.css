@@ -829,3 +829,5 @@ input::placeholder { color: #7488AB; }
 
 /* Embedded in yefsatech.online: no back-to-home button, the site provides the way out */
 .embed #backHomeFromChatBtn { display: none; }
+/* yefsatech.online already shows the Yefsa AI title bar around the embedded chat */
+.embed .app-header { display: none; }
