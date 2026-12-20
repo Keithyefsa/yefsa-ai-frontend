@@ -1,0 +1,514 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b1220">
+
+  <title>Keith Wanasolo | Founder of YefsaTech</title>
+
+  <meta name="description"
+    content="Meet Keith Wanasolo, founder of YefsaTech, building practical digital solutions through technology, software and innovation.">
+
+  <meta name="author" content="Keith Wanasolo">
+
+  <link rel="canonical"
+    href="https://www.yefsatech.online/keith-wanasolo/">
+
+  <!-- Google and social sharing -->
+  <meta property="og:type" content="profile">
+  <meta property="og:title" content="Keith Wanasolo | YefsaTech">
+  <meta property="og:description"
+    content="Turning Ideas into Digital Reality. Discover the work and vision of Keith Wanasolo.">
+  <meta property="og:url"
+    content="https://www.yefsatech.online/keith-wanasolo/">
+  <meta property="og:image"
+    content="https://www.yefsatech.online/assets/keith-wanasolo.jpg">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Keith Wanasolo | YefsaTech">
+  <meta name="twitter:description"
+    content="Founder of YefsaTech. Turning Ideas into Digital Reality.">
+  <meta name="twitter:image"
+    content="https://www.yefsatech.online/assets/keith-wanasolo.jpg">
+
+  <!-- Structured information for search engines -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Keith Wanasolo",
+    "alternateName": [
+      "Keith Yefusa Wanasolo",
+      "Keith Yefsa"
+    ],
+    "url": "https://www.yefsatech.online/keith-wanasolo/",
+    "image": "https://www.yefsatech.online/assets/keith-wanasolo.jpg",
+    "jobTitle": "Founder",
+    "worksFor": {
+      "@type": "Organization",
+      "name": "YefsaTech",
+      "url": "https://www.yefsatech.online/"
+    },
+    "description": "Founder of YefsaTech, focused on practical digital solutions, software and technology.",
+    "sameAs": [
+      "https://www.facebook.com/profile.php?id=61550193839496",
+      "https://t.me/keithyefsa",
+      "https://www.snapchat.com/add/keithyefsa"
+    ]
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #0b1220;
+      --surface: #131f36;
+      --border: #24365a;
+      --text: #f1f5fb;
+      --muted: #a7b4cc;
+      --blue: #3b82f6;
+      --cyan: #22d3ee;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: Inter, sans-serif;
+      line-height: 1.7;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(1050px, 90%);
+      margin: auto;
+    }
+
+    header {
+      padding: 22px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .brand {
+      font-family: "Space Grotesk", sans-serif;
+      font-weight: 800;
+      font-size: 21px;
+    }
+
+    .brand span {
+      color: var(--cyan);
+    }
+
+    .back-link {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .hero {
+      padding: 85px 0 65px;
+    }
+
+    .profile-grid {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      align-items: center;
+      gap: 65px;
+    }
+
+    .photo-wrap {
+      position: relative;
+      max-width: 390px;
+      margin: auto;
+    }
+
+    .photo-wrap::before {
+      content: "";
+      position: absolute;
+      inset: -12px;
+      border: 1px solid var(--blue);
+      border-radius: 25px;
+      transform: rotate(-4deg);
+    }
+
+    .profile-photo {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      object-position: center top;
+      border-radius: 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+
+    .eyebrow {
+      color: var(--cyan);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: clamp(36px, 6vw, 61px);
+      line-height: 1.12;
+      margin: 15px 0;
+    }
+
+    h1 span {
+      color: var(--cyan);
+    }
+
+    .role {
+      color: var(--muted);
+      font-weight: 600;
+      margin-bottom: 22px;
+    }
+
+    .intro {
+      color: var(--muted);
+      font-size: 15px;
+      max-width: 570px;
+    }
+
+    .tagline {
+      margin-top: 25px;
+      color: var(--cyan);
+      font-family: "Space Grotesk", sans-serif;
+      font-weight: 700;
+      font-size: 18px;
+    }
+
+    .buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 30px;
+    }
+
+    .button {
+      padding: 12px 20px;
+      border-radius: 9px;
+      background: var(--blue);
+      color: white;
+      font-size: 13px;
+      font-weight: 700;
+      transition: 0.2s;
+    }
+
+    .button:hover {
+      background: #2563eb;
+      transform: translateY(-2px);
+    }
+
+    .button-outline {
+      background: transparent;
+      border: 1px solid var(--border);
+    }
+
+    .button-outline:hover {
+      background: var(--surface);
+    }
+
+    section.details {
+      padding: 55px 0;
+      border-top: 1px solid var(--border);
+    }
+
+    .section-title {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 28px;
+      margin-bottom: 18px;
+    }
+
+    .section-title span {
+      color: var(--cyan);
+    }
+
+    .details p {
+      max-width: 750px;
+      color: var(--muted);
+      margin-bottom: 15px;
+    }
+
+    .focus-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 25px;
+    }
+
+    .focus-card {
+      padding: 23px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+    }
+
+    .focus-card h3 {
+      font-size: 16px;
+      margin-bottom: 8px;
+    }
+
+    .focus-card p {
+      font-size: 13px;
+      margin: 0;
+    }
+
+    .projects {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 22px;
+    }
+
+    .project-link {
+      border: 1px solid var(--border);
+      padding: 12px 17px;
+      border-radius: 9px;
+      color: var(--cyan);
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0;
+      text-align: center;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    footer a {
+      color: var(--cyan);
+    }
+
+    @media (max-width: 750px) {
+      .hero {
+        padding-top: 55px;
+      }
+
+      .profile-grid {
+        grid-template-columns: 1fr;
+        gap: 42px;
+      }
+
+      .photo-wrap {
+        width: min(290px, 85%);
+      }
+
+      .profile-info {
+        text-align: center;
+      }
+
+      .intro {
+        margin: auto;
+      }
+
+      .buttons {
+        justify-content: center;
+      }
+
+      .focus-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="container nav">
+      <a class="brand" href="/">Yefsa<span>Tech</span></a>
+      <a class="back-link" href="/">← Back to YefsaTech</a>
+    </div>
+  </header>
+
+  <main>
+
+    <section class="hero">
+      <div class="container profile-grid">
+
+        <div class="photo-wrap">
+          <img
+            class="profile-photo"
+            src="/assets/keith-wanasolo.jpg"
+            alt="Portrait of Keith Wanasolo"
+            fetchpriority="high">
+        </div>
+
+        <div class="profile-info">
+
+          <div class="eyebrow">Founder · YefsaTech</div>
+
+          <h1>
+            Keith <span>Wanasolo.</span>
+          </h1>
+
+          <p class="role">
+            Technology Entrepreneur | Digital Solutions
+          </p>
+
+          <p class="intro">
+            I am the founder of YefsaTech, a growing technology
+            brand focused on turning ideas into practical digital
+            solutions. My work centres on creating useful
+            technology that helps individuals and businesses
+            work smarter and move forward.
+          </p>
+
+          <div class="tagline">
+            Turning Ideas into Digital Reality.
+          </div>
+
+          <div class="buttons">
+            <a class="button"
+               href="https://www.yefsatech.online/">
+              Explore YefsaTech
+            </a>
+
+            <a class="button button-outline"
+               href="mailto:keithyefsa49@gmail.com">
+              Contact Me
+            </a>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <section class="details">
+      <div class="container">
+
+        <h2 class="section-title">
+          About <span>Me</span>
+        </h2>
+
+        <p>
+          My interest in technology goes beyond using digital
+          tools. I enjoy exploring how technology can solve
+          everyday problems and create opportunities.
+        </p>
+
+        <p>
+          Through YefsaTech, I work towards developing websites,
+          software and practical technology solutions that make
+          digital experiences more accessible and useful.
+        </p>
+
+      </div>
+    </section>
+
+    <section class="details">
+      <div class="container">
+
+        <h2 class="section-title">
+          Areas of <span>Focus</span>
+        </h2>
+
+        <div class="focus-grid">
+
+          <article class="focus-card">
+            <h3>Web Development</h3>
+            <p>
+              Building responsive websites and digital
+              experiences for individuals and businesses.
+            </p>
+          </article>
+
+          <article class="focus-card">
+            <h3>Software Solutions</h3>
+            <p>
+              Developing practical applications that help
+              businesses manage everyday operations.
+            </p>
+          </article>
+
+          <article class="focus-card">
+            <h3>Artificial Intelligence</h3>
+            <p>
+              Exploring and building useful AI-powered
+              technology experiences.
+            </p>
+          </article>
+
+        </div>
+
+      </div>
+    </section>
+
+    <section class="details">
+      <div class="container">
+
+        <h2 class="section-title">
+          Projects & <span>Work</span>
+        </h2>
+
+        <p>
+          Explore some of the digital projects developed
+          under the YefsaTech brand.
+        </p>
+
+        <div class="projects">
+
+          <a class="project-link"
+             href="https://ai.yefsatech.online/">
+            Yefsa AI ↗
+          </a>
+
+          <a class="project-link"
+             href="https://bmy.yefsatech.online/">
+            BMY ↗
+          </a>
+
+          <a class="project-link"
+             href="https://www.yefsatech.online/">
+            YefsaTech ↗
+          </a>
+
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container">
+      © <span id="year"></span> Keith Wanasolo.
+      Built with <a href="/">YefsaTech</a>.
+      <br>
+      Turning Ideas into Digital Reality.
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent =
+      new Date().getFullYear();
+  </script>
+
+</body>
+</html>
