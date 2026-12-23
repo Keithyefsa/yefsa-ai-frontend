@@ -1,5 +1,5 @@
 
-const CACHE_NAME = "yefsa-ai-accounts-v9";
+const CACHE_NAME = "yefsa-ai-accounts-v10";
 
 const FILES_TO_CACHE = [
     "./",

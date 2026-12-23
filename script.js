@@ -7,7 +7,8 @@ const GUEST_CHATS_KEY = "yefsa_ai_guest_chats_v1";
 const LEGACY_CONVERSATIONS_KEY = "yefsa_ai_conversations_v1";
 const LEGACY_MEMORY_KEY = "yefsa_ai_memory_v1";
 
-const FIRST_MESSAGE = "Yooo, I'm Yefsa...\n\nLet's chat, ask anything.";
+const FIRST_MESSAGE = "Hi, I'm Yefsa. What would you like to inquire?";
+const OLD_FIRST_MESSAGE = "Yooo, I'm Yefsa...\n\nLet's chat, ask anything.";
 // ?embed=1 (used by yefsatech.online) opens straight to the chat screen; ?chat=1 does the same without embed tweaks.
 const QUERY = new URLSearchParams(location.search);
 const EMBED = QUERY.has("embed"), OPEN_CHAT = EMBED || QUERY.has("chat");
@@ -324,6 +325,8 @@ function addMessage(text, sender) {
   return el;
 }
 function renderMessages(messages) {
+  // chats saved earlier still hold the old greeting
+  messages = messages.map(m => m.text === OLD_FIRST_MESSAGE ? { ...m, text: FIRST_MESSAGE } : m);
   chatBox.innerHTML = "";
   for (const item of messages || []) {
     const role = item.role === "user" || item.sender === "user" ? "user" : "bot";
